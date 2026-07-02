@@ -119,7 +119,9 @@ enable=anomalous-backslash-in-string,
     resource-not-exist,
     test-folder-imported,
     translation-contains-variable,
+    {%- if lint_mode == 'OCA' %}
     translation-positional-used,
+    {%- endif %}
     website-manifest-key-not-valid-uri
 {%- endif %}
 {%- if odoo_version >= 16 %},
