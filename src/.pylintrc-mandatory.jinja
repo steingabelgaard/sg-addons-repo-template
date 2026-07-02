@@ -102,7 +102,9 @@ enable=anomalous-backslash-in-string,
     xml-deprecated-tree-attribute
 {%- endif %}
 {%- if odoo_version >= 15 %},
+    {%- if lint_mode == 'OCA' %}
     attribute-string-redundant,
+    {%- endif %}
     consider-merging-classes-inherited,
     context-overridden,
     except-pass,
