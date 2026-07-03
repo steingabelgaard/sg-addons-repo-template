@@ -10,6 +10,10 @@ on:
       - "15.0-beta"
       - "15.0-ocabot-*"
 
+concurrency:
+  group: {% raw %}${{ github.workflow }}-${{ github.ref }}{% endraw %}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-22.04
