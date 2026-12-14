@@ -152,6 +152,7 @@ jobs:
       {%- for key, value in env.items() %}
       {{ key }}: {{ value|to_json }}
       {%- endfor %}
+      GIT_PUSH_TOKEN: {{ "${{" }} secrets.GIT_PUSH_TOKEN {{ "}}" }}
     {%- endif %}
     steps:
       - uses: actions/checkout@v4
